@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <!--/* recharge GET / chaque seconde, sans JS */-->
+    <meta http-equiv="refresh" content="1">
+    <title>Moniteur des philosophes</title>
+    <style>
+        body { font-family: sans-serif; margin: 2rem; background: #fafafa; color: #222; }
+        table { border-collapse: collapse; margin-bottom: 2rem; min-width: 30rem; }
+        th, td { border: 1px solid #ccc; padding: .35rem .8rem; text-align: left; }
+        th { background: #eee; }
+        /* noms = valeurs de EventType -> couleur choisie par th:class, sans if */
+        .THINKING { background: #e3ecfa; }
+        .HUNGRY   { background: #fde2c8; }
+        .EATING   { background: #cdeccd; }
+        .DONE     { background: #e3ecfa; }
+        .empty    { color: #888; font-style: italic; }
+    </style>
+</head>
+<body>
+<h1>Dîner des philosophes : moniteur</h1>
+
+<h2>État courant</h2>
+<!--/* #lists.isEmpty : vide ou null ; th:if / th:unless : message OU tableau */-->
+<p class="empty" th:if="${#lists.isEmpty(philosophers)}">Aucun philosophe n'a encore envoyé d'événement.</p>
+<table th:unless="${#lists.isEmpty(philosophers)}">
+    <thead>
+    <tr><th>Philosophe</th><th>État</th><th>Lamport</th><th>Repas</th></tr>
+    </thead>
+    <tbody>
+    <!--/* th:each : boucle ; th:class : classe CSS = état (couleur) */-->
+    <tr th:each="p : ${philosophers}" th:class="${p.state}">
+        <td th:text="'P' + ${p.philosopherId}">P0</td>
+        <td th:text="${p.state}">EATING</td>
+        <td th:text="${p.lamport}">0</td>
+        <td th:text="${p.meals}">0</td>
+    </tr>
+    </tbody>
+</table>
+
+<h2>Historique (50 derniers, trié par Lamport puis id ; le plus récent en haut)</h2>
+<p class="empty" th:if="${#lists.isEmpty(history)}">Historique vide.</p>
+<table th:unless="${#lists.isEmpty(history)}">
+    <thead>
+    <tr><th>Lamport</th><th>Philosophe</th><th>Événement</th><th>Heure physique</th></tr>
+    </thead>
+    <tbody>
+    <!--/* e : HistoryRow, heure déjà formatée */-->
+    <tr th:each="e : ${history}" th:class="${e.type}">
+        <td th:text="${e.lamport}">0</td>
+        <td th:text="'P' + ${e.philosopherId}">P0</td>
+        <td th:text="${e.type}">HUNGRY</td>
+        <td th:text="${e.time}">00:00:00.000</td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>
