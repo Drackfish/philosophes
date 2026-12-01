@@ -9,3 +9,5 @@ forks:
   count: ${FORKS_COUNT:5}
   # pause entre lecture et écriture dans acquire : élargit la fenêtre de course (tests, démo) ; 0 = naïf brut
   check-to-write-delay-ms: ${FORKS_CHECK_TO_WRITE_DELAY_MS:0}
+  # true : verrou autour des sections critiques (3.2) ; false : naïf (partie 2, 3.1)
+  locking: ${FORKS_LOCKING:false}
