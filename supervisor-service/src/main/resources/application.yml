@@ -1,0 +1,11 @@
+server:
+  port: ${SERVER_PORT:8082} # 8081 = philosophe
+
+spring:
+  application:
+    name: supervisor-service
+
+forks:
+  count: ${FORKS_COUNT:5}
+  # pause entre lecture et écriture dans acquire : élargit la fenêtre de course (tests, démo) ; 0 = naïf brut
+  check-to-write-delay-ms: ${FORKS_CHECK_TO_WRITE_DELAY_MS:0}
