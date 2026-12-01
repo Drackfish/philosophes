@@ -20,3 +20,12 @@ philosopher:
   eat-max: ${EAT_MAX_MS:3000}ms
   monitor-connect-timeout: ${MONITOR_CONNECT_TIMEOUT_MS:500}ms
   monitor-read-timeout: ${MONITOR_READ_TIMEOUT_MS:500}ms
+
+# utilisé seulement par le profil naive-supervisor (partie 2)
+supervisor:
+  url: ${SUPERVISOR_URL:http://localhost:8082}
+  fork-count: ${FORK_COUNT:5}
+  retry: ${FORK_RETRY_MS:100}ms # attente entre 2 essais si fourchette prise
+  pause-between-forks: ${PAUSE_BETWEEN_FORKS_MS:0}ms # > 0 : interblocage quasi certain
+  connect-timeout: ${SUPERVISOR_CONNECT_TIMEOUT_MS:500}ms
+  read-timeout: ${SUPERVISOR_READ_TIMEOUT_MS:2000}ms # > pause de course du superviseur

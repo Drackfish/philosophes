@@ -6,13 +6,19 @@ x-philosopher: &philosopher
   # pas de image: commun : 5 builds parallèles sur le même tag = conflit ; cache partagé, builds quasi instantanés
   depends_on:
     - monitor
+    - supervisor
   environment: &philosopher-env
+    # partie 2 par défaut ; PHILOSOPHER_PROFILE=spoiled pour revenir à la partie 1
+    SPRING_PROFILES_ACTIVE: ${PHILOSOPHER_PROFILE:-naive-supervisor}
     MONITOR_URL: http://monitor:8080 # nom du service = nom DNS sur le réseau compose
+    SUPERVISOR_URL: http://supervisor:8082
     # surchargeables depuis le shell ou un .env (démo, provoquer l'interblocage)
     THINK_MIN_MS: ${THINK_MIN_MS:-1000}
     THINK_MAX_MS: ${THINK_MAX_MS:-3000}
     EAT_MIN_MS: ${EAT_MIN_MS:-1000}
     EAT_MAX_MS: ${EAT_MAX_MS:-3000}
+    PAUSE_BETWEEN_FORKS_MS: ${PAUSE_BETWEEN_FORKS_MS:-0} # > 0 : interblocage rapide
+    FORK_RETRY_MS: ${FORK_RETRY_MS:-100}
 
 services:
   monitor:
@@ -21,7 +27,18 @@ services:
       dockerfile: monitor-service/Dockerfile
     image: philosophes/monitor-service
     ports:
-      - "8080:8080" # seul port publié : tableau de bord
+      - "8080:8080" # tableau de bord
+
+  supervisor:
+    build:
+      context: .
+      dockerfile: supervisor-service/Dockerfile
+    image: philosophes/supervisor-service
+    ports:
+      - "8082:8082" # curl localhost:8082/forks/{id} : qui tient quoi
+    environment:
+      FORKS_COUNT: "5"
+      FORKS_CHECK_TO_WRITE_DELAY_MS: ${FORKS_CHECK_TO_WRITE_DELAY_MS:-0} # > 0 : course visible
 
   philosopher-0:
     <<: *philosopher
