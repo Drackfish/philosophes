@@ -1,0 +1,54 @@
+# config commune des philosophes ; seul PHILOSOPHER_ID change
+x-philosopher: &philosopher
+  build:
+    context: .
+    dockerfile: philosopher-service/Dockerfile
+  # pas de image: commun : 5 builds parallèles sur le même tag = conflit ; cache partagé, builds quasi instantanés
+  depends_on:
+    - monitor
+  environment: &philosopher-env
+    MONITOR_URL: http://monitor:8080 # nom du service = nom DNS sur le réseau compose
+    # surchargeables depuis le shell ou un .env (démo, provoquer l'interblocage)
+    THINK_MIN_MS: ${THINK_MIN_MS:-1000}
+    THINK_MAX_MS: ${THINK_MAX_MS:-3000}
+    EAT_MIN_MS: ${EAT_MIN_MS:-1000}
+    EAT_MAX_MS: ${EAT_MAX_MS:-3000}
+
+services:
+  monitor:
+    build:
+      context: .
+      dockerfile: monitor-service/Dockerfile
+    image: philosophes/monitor-service
+    ports:
+      - "8080:8080" # seul port publié : tableau de bord
+
+  philosopher-0:
+    <<: *philosopher
+    environment:
+      <<: *philosopher-env
+      PHILOSOPHER_ID: "0"
+
+  philosopher-1:
+    <<: *philosopher
+    environment:
+      <<: *philosopher-env
+      PHILOSOPHER_ID: "1"
+
+  philosopher-2:
+    <<: *philosopher
+    environment:
+      <<: *philosopher-env
+      PHILOSOPHER_ID: "2"
+
+  philosopher-3:
+    <<: *philosopher
+    environment:
+      <<: *philosopher-env
+      PHILOSOPHER_ID: "3"
+
+  philosopher-4:
+    <<: *philosopher
+    environment:
+      <<: *philosopher-env
+      PHILOSOPHER_ID: "4"
