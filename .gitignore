@@ -5,3 +5,7 @@ target/
 .idea/
 *.iml
 .vscode/
+
+.gitignore
+.claude/
+CLAUDE.md
