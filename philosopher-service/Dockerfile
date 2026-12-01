@@ -6,6 +6,7 @@ COPY .mvn .mvn
 COPY common/pom.xml common/
 COPY monitor-service/pom.xml monitor-service/
 COPY philosopher-service/pom.xml philosopher-service/
+COPY supervisor-service/pom.xml supervisor-service/
 COPY common/src common/src
 COPY philosopher-service/src philosopher-service/src
 # sh : mvnw non exécutable dans git ; -am : construit aussi common ; cache .m2 entre builds (BuildKit)
