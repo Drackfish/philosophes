@@ -1,0 +1,22 @@
+server:
+  port: ${SERVER_PORT:8081}
+
+spring:
+  application:
+    name: philosopher-service
+  profiles:
+    # Partie 1 : philosophes gâtés. Les parties suivantes changeront de profil
+    # (SPRING_PROFILES_ACTIVE=naive-supervisor, ...) sans toucher à la boucle.
+    default: spoiled
+
+philosopher:
+  id: ${PHILOSOPHER_ID:0}
+  monitor-url: ${MONITOR_URL:http://localhost:8080}
+  # Les variables contiennent des millisecondes ; le suffixe "ms" permet à Spring
+  # de les convertir directement en java.time.Duration.
+  think-min: ${THINK_MIN_MS:1000}ms
+  think-max: ${THINK_MAX_MS:3000}ms
+  eat-min: ${EAT_MIN_MS:1000}ms
+  eat-max: ${EAT_MAX_MS:3000}ms
+  monitor-connect-timeout: ${MONITOR_CONNECT_TIMEOUT_MS:500}ms
+  monitor-read-timeout: ${MONITOR_READ_TIMEOUT_MS:500}ms
