@@ -24,6 +24,7 @@ public class PhilosopherRunner implements SmartLifecycle {
     // volatile : écrit par le thread de Spring (start/stop), lu par d'autres threads
     private volatile Thread thread;
 
+    // loop injectée : même instance singleton que celle créée par Spring
     public PhilosopherRunner(PhilosopherLoop loop, PhilosopherProperties props) {
         this.loop = loop;
         this.philosopherId = props.id();

@@ -8,7 +8,7 @@ import org.springframework.stereotype.Component;
  * acquérir ne bloque jamais et libérer ne fait rien.
  */
 @Component
-@Profile("spoiled")
+@Profile("spoiled") // bean seulement si profil actif → une seule ForkStrategy à injecter
 public class SpoiledForkStrategy implements ForkStrategy {
 
     @Override

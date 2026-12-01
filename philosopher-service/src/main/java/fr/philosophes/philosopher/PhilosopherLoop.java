@@ -18,7 +18,7 @@ import java.util.concurrent.ThreadLocalRandom;
  *
  * Seule la {@link ForkStrategy} change d'une partie à l'autre.
  */
-@Component
+@Component // bean : instancié par Spring, d'où aucun new PhilosopherLoop dans le code
 public class PhilosopherLoop {
 
     private final PhilosopherProperties props;
@@ -27,6 +27,7 @@ public class PhilosopherLoop {
     private final LamportClock clock;
     private final Sleeper sleeper;
 
+    // injection par constructeur : Spring passe les beans (par type) ; tests : mocks/stubs
     public PhilosopherLoop(PhilosopherProperties props, ForkStrategy forks, MonitorClient monitor,
                            LamportClock clock, Sleeper sleeper) {
         this.props = props;
