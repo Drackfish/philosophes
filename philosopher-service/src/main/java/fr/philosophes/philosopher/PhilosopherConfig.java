@@ -1,7 +1,9 @@
 package fr.philosophes.philosopher;
 
 import fr.philosophes.common.LamportClock;
+import fr.philosophes.philosopher.fork.HttpPairSupervisorClient;
 import fr.philosophes.philosopher.fork.HttpSupervisorClient;
+import fr.philosophes.philosopher.fork.PairSupervisorClient;
 import fr.philosophes.philosopher.fork.SupervisorClient;
 import fr.philosophes.philosopher.fork.SupervisorProperties;
 import org.springframework.context.annotation.Bean;
@@ -36,6 +38,13 @@ public class PhilosopherConfig {
     @Profile("naive-supervisor") // inutile sans superviseur
     SupervisorClient supervisorClient(SupervisorProperties sup) {
         return new HttpSupervisorClient(HttpSupervisorClient.createRestClient(
+                sup.url(), sup.connectTimeout(), sup.readTimeout()));
+    }
+
+    @Bean
+    @Profile("pair-supervisor") // partie 3.1 / 3.2
+    PairSupervisorClient pairSupervisorClient(SupervisorProperties sup) {
+        return new HttpPairSupervisorClient(HttpSupervisorClient.createRestClient(
                 sup.url(), sup.connectTimeout(), sup.readTimeout()));
     }
 }
