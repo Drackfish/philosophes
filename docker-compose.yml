@@ -8,8 +8,9 @@ x-philosopher: &philosopher
     - monitor
     - supervisor
   environment: &philosopher-env
-    # partie 2 par défaut ; PHILOSOPHER_PROFILE=spoiled pour revenir à la partie 1
-    SPRING_PROFILES_ACTIVE: ${PHILOSOPHER_PROFILE:-naive-supervisor}
+    # partie 3.2 par défaut (paire demandée d'un coup, superviseur verrouillé)
+    # PHILOSOPHER_PROFILE=naive-supervisor : partie 2 ; =spoiled : partie 1 ; FORKS_LOCKING=false : partie 3.1
+    SPRING_PROFILES_ACTIVE: ${PHILOSOPHER_PROFILE:-pair-supervisor}
     MONITOR_URL: http://monitor:8080 # nom du service = nom DNS sur le réseau compose
     SUPERVISOR_URL: http://supervisor:8082
     # surchargeables depuis le shell ou un .env (démo, provoquer l'interblocage)
@@ -17,8 +18,8 @@ x-philosopher: &philosopher
     THINK_MAX_MS: ${THINK_MAX_MS:-3000}
     EAT_MIN_MS: ${EAT_MIN_MS:-1000}
     EAT_MAX_MS: ${EAT_MAX_MS:-3000}
-    PAUSE_BETWEEN_FORKS_MS: ${PAUSE_BETWEEN_FORKS_MS:-0} # > 0 : interblocage rapide
-    FORK_RETRY_MS: ${FORK_RETRY_MS:-100}
+    PAUSE_BETWEEN_FORKS_MS: ${PAUSE_BETWEEN_FORKS_MS:-0} # partie 2 seulement ; > 0 : interblocage rapide
+    FORK_RETRY_MS: ${FORK_RETRY_MS:-100} # pair-supervisor : attente aléatoire entre 0,5x et 1,5x
 
 services:
   monitor:
@@ -39,6 +40,8 @@ services:
     environment:
       FORKS_COUNT: "5"
       FORKS_CHECK_TO_WRITE_DELAY_MS: ${FORKS_CHECK_TO_WRITE_DELAY_MS:-0} # > 0 : course visible
+      # true : sections critiques verrouillées (3.2) ; false : naïf (partie 2, 3.1)
+      FORKS_LOCKING: ${FORKS_LOCKING:-true}
 
   philosopher-0:
     <<: *philosopher
