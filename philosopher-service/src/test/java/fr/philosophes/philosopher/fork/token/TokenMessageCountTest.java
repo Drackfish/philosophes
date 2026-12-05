@@ -30,7 +30,7 @@ class TokenMessageCountTest {
     @Test
     void neighbourPairsMessagesPerMeal() throws Exception {
         long start = System.nanoTime();
-        try (InMemoryNetwork network = new InMemoryNetwork(N, 0, false)) {
+        try (InMemoryNetwork network = new InMemoryNetwork(N, 0, false, 0)) {
             List<TokenNode> nodes = new ArrayList<>();
             for (int i = 0; i < N; i++) {
                 TokenNode node = new TokenNode(i, N, new int[]{i, (i + 1) % N}, new LamportClock(),
