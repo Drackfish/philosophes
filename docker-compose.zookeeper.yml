@@ -1,0 +1,23 @@
+# partie 3.4 : à superposer au fichier principal (qui reste sur le profil token par défaut)
+#   docker compose -f docker-compose.yml -f docker-compose.zookeeper.yml up --build
+# ZK_PAIR_RULE=neighbour : mêmes paires que la 3.3 (comparaison à paires égales)
+x-zookeeper-philosopher: &zookeeper-philosopher
+  depends_on:
+    - zookeeper # s'ajoute à monitor et supervisor du fichier principal
+  environment: # fusionné avec l'environnement du fichier principal ; ces clés l'emportent
+    SPRING_PROFILES_ACTIVE: zookeeper
+    ZK_CONNECT: zookeeper:2181
+    ZK_PAIR_RULE: ${ZK_PAIR_RULE:-least-requested}
+
+services:
+  zookeeper:
+    image: zookeeper:3.9
+    ports:
+      - "2181:2181"
+      - "8083:8080" # AdminServer : http://localhost:8083/commands/mntr (zk_packets_received...)
+
+  philosopher-0: *zookeeper-philosopher
+  philosopher-1: *zookeeper-philosopher
+  philosopher-2: *zookeeper-philosopher
+  philosopher-3: *zookeeper-philosopher
+  philosopher-4: *zookeeper-philosopher

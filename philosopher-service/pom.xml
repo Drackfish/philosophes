@@ -13,6 +13,11 @@
     <artifactId>philosopher-service</artifactId>
     <packaging>jar</packaging>
 
+    <properties>
+        <!-- partie 3.4 : Spring Boot ne gère pas Curator ; 5.9.0 -> ZooKeeper 3.9.x, Java 8+ -->
+        <curator.version>5.9.0</curator.version>
+    </properties>
+
     <dependencies>
         <dependency>
             <groupId>fr.philosophes</groupId>
@@ -25,6 +30,21 @@
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-webmvc</artifactId>
+        </dependency>
+
+        <!-- partie 3.4 : verrous distribués (InterProcessMutex) au-dessus de ZooKeeper -->
+        <dependency>
+            <groupId>org.apache.curator</groupId>
+            <artifactId>curator-recipes</artifactId>
+            <version>${curator.version}</version>
+        </dependency>
+
+        <!-- TestingServer : vrai serveur ZooKeeper embarqué dans les tests -->
+        <dependency>
+            <groupId>org.apache.curator</groupId>
+            <artifactId>curator-test</artifactId>
+            <version>${curator.version}</version>
+            <scope>test</scope>
         </dependency>
 
         <!-- JUnit 5, Mockito, AssertJ, MockRestServiceServer, Spring Boot Test -->
