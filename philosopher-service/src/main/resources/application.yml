@@ -38,3 +38,13 @@ token:
   send-retry: ${TOKEN_SEND_RETRY_MS:200}ms
   connect-timeout: ${TOKEN_CONNECT_TIMEOUT_MS:500}ms
   read-timeout: ${TOKEN_READ_TIMEOUT_MS:1000}ms
+
+# profil zookeeper (partie 3.4) : un verrou Curator par fourchette sur /philosophes/forks/{k}
+zookeeper:
+  connect-string: ${ZK_CONNECT:localhost:2181}
+  fork-count: ${FORK_COUNT:5}
+  # least-requested : Fi + la fourchette la moins demandée (participants du verrou) ; neighbour : Fi, F(i+1) comme la 3.3
+  pair-rule: ${ZK_PAIR_RULE:least-requested}
+  session-timeout: ${ZK_SESSION_TIMEOUT_MS:10000}ms # philosophe mort -> verrous libérés après ce délai
+  connection-timeout: ${ZK_CONNECTION_TIMEOUT_MS:5000}ms
+  retry: ${ZK_RETRY_MS:200}ms
