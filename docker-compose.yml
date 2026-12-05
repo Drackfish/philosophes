@@ -8,11 +8,12 @@ x-philosopher: &philosopher
     - monitor
     - supervisor
   environment: &philosopher-env
-    # partie 3.2 par défaut (paire demandée d'un coup, superviseur verrouillé)
-    # PHILOSOPHER_PROFILE=naive-supervisor : partie 2 ; =spoiled : partie 1 ; FORKS_LOCKING=false : partie 3.1
-    SPRING_PROFILES_ACTIVE: ${PHILOSOPHER_PROFILE:-pair-supervisor}
+    # partie 3.3 par défaut (jetons, sans superviseur)
+    # PHILOSOPHER_PROFILE=pair-supervisor : 3.2 (FORKS_LOCKING=false : 3.1) ; =naive-supervisor : partie 2 ; =spoiled : partie 1
+    SPRING_PROFILES_ACTIVE: ${PHILOSOPHER_PROFILE:-token}
     MONITOR_URL: http://monitor:8080 # nom du service = nom DNS sur le réseau compose
     SUPERVISOR_URL: http://supervisor:8082
+    TOKEN_PEERS: http://philosopher-0:8081,http://philosopher-1:8081,http://philosopher-2:8081,http://philosopher-3:8081,http://philosopher-4:8081
     # surchargeables depuis le shell ou un .env (démo, provoquer l'interblocage)
     THINK_MIN_MS: ${THINK_MIN_MS:-1000}
     THINK_MAX_MS: ${THINK_MAX_MS:-3000}
