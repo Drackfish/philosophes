@@ -7,5 +7,5 @@ public record PendingRequest(int philosopherId, long seq, long ts) {
 
     // équité : plus ancien horodatage d'abord ; égalité -> plus petit id (ordre total)
     static final Comparator<PendingRequest> OLDEST_FIRST =
-            Comparator.comparingLong(PendingRequest::ts).thenComparingInt(PendingRequest::philosopherId);
+            Comparator.comparingLong((PendingRequest r) -> r.ts()).thenComparingInt(r -> r.philosopherId());
 }

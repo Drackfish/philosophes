@@ -41,7 +41,7 @@ class PhilosopherLoopTest {
 
     /** Boucle dont le Sleeper n'attend pas : il note seulement les durées demandées. */
     private PhilosopherLoop loop() {
-        return loop(sleeps::add);
+        return loop(d -> sleeps.add(d));
     }
 
     private PhilosopherLoop loop(Sleeper sleeper) {
@@ -62,7 +62,7 @@ class PhilosopherLoopTest {
         loop.cycle();
         loop.cycle();
 
-        assertThat(sentEvents()).extracting(Event::type).containsExactly(
+        assertThat(sentEvents()).extracting(e -> e.type()).containsExactly(
                 THINKING,
                 HUNGRY, EATING, DONE,
                 HUNGRY, EATING, DONE);
@@ -77,7 +77,7 @@ class PhilosopherLoopTest {
             loop.cycle();
         }
 
-        List<Long> stamps = sentEvents().stream().map(Event::lamport).toList();
+        List<Long> stamps = sentEvents().stream().map(e -> e.lamport()).toList();
         assertThat(stamps).hasSize(16).isSorted().doesNotHaveDuplicates();
         assertThat(stamps.get(0)).isEqualTo(1); // première transition = premier tick
     }
@@ -89,7 +89,7 @@ class PhilosopherLoopTest {
         loop.begin();
         loop.cycle();
 
-        assertThat(sentEvents()).extracting(Event::philosopherId).containsOnly(ID);
+        assertThat(sentEvents()).extracting(e -> e.philosopherId()).containsOnly(ID);
     }
 
     @Test
@@ -133,12 +133,12 @@ class PhilosopherLoopTest {
         doNothing().doThrow(new InterruptedException()).when(sleeper).sleep(any());
         PhilosopherLoop loop = loop(sleeper);
 
-        assertThatThrownBy(loop::run).isInstanceOf(InterruptedException.class);
+        assertThatThrownBy(() -> loop.run()).isInstanceOf(InterruptedException.class);
 
         verify(forks).acquire();
         verify(forks).release();
         // repas interrompu : pas de DONE
-        assertThat(sentEvents()).extracting(Event::type).containsExactly(THINKING, HUNGRY, EATING);
+        assertThat(sentEvents()).extracting(e -> e.type()).containsExactly(THINKING, HUNGRY, EATING);
     }
 
     @Test
@@ -146,10 +146,10 @@ class PhilosopherLoopTest {
         doThrow(new InterruptedException()).when(forks).acquire();
         PhilosopherLoop loop = loop();
 
-        assertThatThrownBy(loop::cycle).isInstanceOf(InterruptedException.class);
+        assertThatThrownBy(() -> loop.cycle()).isInstanceOf(InterruptedException.class);
 
         verify(forks, never()).release(); // rien n'a été acquis, rien à rendre
-        assertThat(sentEvents()).extracting(Event::type).containsExactly(HUNGRY);
+        assertThat(sentEvents()).extracting(e -> e.type()).containsExactly(HUNGRY);
     }
 
     @Test
@@ -157,8 +157,8 @@ class PhilosopherLoopTest {
         PhilosopherLoop loop = loop();
         Thread.currentThread().interrupt();
         try {
-            assertThatThrownBy(loop::run).isInstanceOf(InterruptedException.class);
-            assertThat(sentEvents()).extracting(Event::type).containsExactly(THINKING);
+            assertThatThrownBy(() -> loop.run()).isInstanceOf(InterruptedException.class);
+            assertThat(sentEvents()).extracting(e -> e.type()).containsExactly(THINKING);
         } finally {
             Thread.interrupted(); // nettoie le drapeau pour ne pas polluer les autres tests
         }

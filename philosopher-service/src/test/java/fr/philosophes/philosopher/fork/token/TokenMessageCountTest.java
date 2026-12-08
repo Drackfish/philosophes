@@ -93,6 +93,6 @@ class TokenMessageCountTest {
         for (Thread t : threads) {
             t.join(TimeUnit.SECONDS.toMillis(30));
         }
-        assertThat(threads).noneMatch(Thread::isAlive);
+        assertThat(threads).noneMatch(t -> t.isAlive());
     }
 }

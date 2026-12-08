@@ -25,7 +25,7 @@ class NaiveSupervisorForkStrategyTest {
     }
 
     private NaiveSupervisorForkStrategy strategy(int philosopherId) {
-        return strategy(philosopherId, sleeps::add); // n'attend pas, note les durées
+        return strategy(philosopherId, d -> sleeps.add(d)); // n'attend pas, note les durées
     }
 
     @Test

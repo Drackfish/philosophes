@@ -48,7 +48,7 @@ final class ZooKeeperDinner {
                     for (int k = 0; k < mealsEach; k++) {
                         p.acquire();
                         int[] pair = p.heldPair(); // paire choisie dynamiquement à cette demande
-                        pairsChosen.merge(Arrays.toString(pair), 1, Integer::sum);
+                        pairsChosen.merge(Arrays.toString(pair), 1, (a, b) -> a + b);
                         for (int f : pair) {
                             // CAS : échoue si un autre mange déjà avec f
                             if (!users.compareAndSet(f, FREE, id)) {
@@ -80,8 +80,8 @@ final class ZooKeeperDinner {
             t.join(TimeUnit.SECONDS.toMillis(60));
         }
         long elapsedMs = TimeUnit.NANOSECONDS.toMillis(System.nanoTime() - begin);
-        boolean blocked = threads.stream().anyMatch(Thread::isAlive);
-        threads.forEach(Thread::interrupt);
+        boolean blocked = threads.stream().anyMatch(t -> t.isAlive());
+        threads.forEach(t -> t.interrupt());
         return new Result(violation.get(), blocked, meals, pairsChosen, elapsedMs);
     }
 

@@ -19,7 +19,7 @@ class NaiveSupervisorFlawsTest {
     private static final Duration RETRY = Duration.ofMillis(10);
 
     private static void stopAll(List<Thread> threads) throws InterruptedException {
-        threads.forEach(Thread::interrupt);
+        threads.forEach(t -> t.interrupt());
         for (Thread t : threads) {
             t.join(2_000);
         }

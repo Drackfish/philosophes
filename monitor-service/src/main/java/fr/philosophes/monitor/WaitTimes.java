@@ -48,8 +48,8 @@ public final class WaitTimes {
     }
 
     private static Stats stats(Integer id, List<Long> waits) {
-        long max = waits.stream().mapToLong(Long::longValue).max().orElse(0);
-        double avg = waits.stream().mapToLong(Long::longValue).average().orElse(0);
+        long max = waits.stream().mapToLong(w -> w).max().orElse(0);
+        double avg = waits.stream().mapToLong(w -> w).average().orElse(0);
         return new Stats(id, waits.size(), avg, max);
     }
 }

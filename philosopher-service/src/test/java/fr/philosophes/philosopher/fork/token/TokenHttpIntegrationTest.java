@@ -35,7 +35,7 @@ class TokenHttpIntegrationTest {
 
     @AfterEach
     void stopAll() {
-        philosophers.forEach(ConfigurableApplicationContext::close);
+        philosophers.forEach(c -> c.close());
     }
 
     @Test
