@@ -43,7 +43,7 @@ class ZooKeeperProfileTest {
 
     @DynamicPropertySource
     static void zookeeper(DynamicPropertyRegistry registry) {
-        registry.add("zookeeper.connect-string", SERVER::getConnectString);
+        registry.add("zookeeper.connect-string", () -> SERVER.getConnectString());
     }
 
     @AfterAll

@@ -86,14 +86,14 @@ class TokenProtocolConcurrencyTest {
                     }
                 }, "philosopher-" + i));
             }
-            threads.forEach(Thread::start);
+            threads.forEach(t -> t.start());
 
             threads.get(0).join(TimeUnit.SECONDS.toMillis(30));
             threads.get(1).join(TimeUnit.SECONDS.toMillis(30));
             boolean p0Done = !threads.get(0).isAlive();
             boolean p1Done = !threads.get(1).isAlive();
             boolean p2Starving = threads.get(2).isAlive();
-            threads.forEach(Thread::interrupt);
+            threads.forEach(t -> t.interrupt());
 
             assertThat(p0Done).as("P0 does not need F3").isTrue();
             assertThat(p1Done).as("P1 does not need F3").isTrue();
@@ -166,8 +166,8 @@ class TokenProtocolConcurrencyTest {
             for (Thread t : threads) {
                 t.join(TimeUnit.SECONDS.toMillis(30));
             }
-            boolean blocked = threads.stream().anyMatch(Thread::isAlive);
-            threads.forEach(Thread::interrupt);
+            boolean blocked = threads.stream().anyMatch(t -> t.isAlive());
+            threads.forEach(t -> t.interrupt());
 
             assertThat(violation.get()).as("safety").isNull();
             assertThat(blocked).as("deadlock or starvation: someone did not finish").isFalse();

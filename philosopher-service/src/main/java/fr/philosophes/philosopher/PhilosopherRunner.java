@@ -32,7 +32,7 @@ public class PhilosopherRunner implements SmartLifecycle {
 
     @Override
     public void start() {
-        Thread t = new Thread(this::runLoop, "philosopher-" + philosopherId);
+        Thread t = new Thread(() -> runLoop(), "philosopher-" + philosopherId);
         thread = t;
         t.start();
     }

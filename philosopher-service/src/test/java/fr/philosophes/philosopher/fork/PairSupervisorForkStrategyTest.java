@@ -35,7 +35,7 @@ class PairSupervisorForkStrategyTest {
     }
 
     private PairSupervisorForkStrategy strategy() {
-        return strategy(sleeps::add); // n'attend pas, note les durées
+        return strategy(d -> sleeps.add(d)); // n'attend pas, note les durées
     }
 
     @Test
